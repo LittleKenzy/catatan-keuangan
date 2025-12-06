@@ -1,0 +1,20 @@
+#!/usr/bin/env node
+
+import { execSync } from "child_process";
+import fs from "fs";
+
+const project = process.argv[2];
+
+if (!project) {
+  console.log("Masukkan nama project");
+  process.exit(1);
+}
+
+console.log("Buat project:", project);
+fs.mkdirSync(project);
+process.chdir(project);
+
+execSync("npm create vite@latest . -- --template react-ts", { stdio: "inherit" });
+execSync("npm install", { stdio: "inherit" });
+
+console.log("Selesai!");
